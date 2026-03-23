@@ -1,0 +1,73 @@
+{% extends 'base.html.twig' %}
+
+
+{% block body %}
+
+
+<div class="wrapper">
+    <h1>Mon panier </h1>
+    <a class="btn btn-primary" href="{{ path('app_product') }}">Liste des produits</a>
+    
+    <table class="table table-hover">
+  <thead>
+    <tr>
+      <th scope="col">produit</th>
+        <th scope="col">Nom</th>
+      <th scope="col">Quantité</th>
+      <th scope="col">Prix</th>
+      <th scope="col">Total</th>
+    </tr>
+  </thead>
+  <tbody>
+        {% set total = null %}
+        {% for product in cart %}
+        <tr>
+            <th scope="row">
+              <a href="{{path('app_product_show', {'slug' : product.product.slug})}}" >
+                <img src="{{ asset('assets/images/uploads/' ~ product.product.illustration) }}" alt="{{product.product.name}}" height="75px">
+              </a>
+            </th>
+            <td>
+                {{product.product.name}} <br>
+                <small>{{product.product.subtitle}}</small>
+            </td>
+            <td>
+              <a href=""><img src="{{ asset('assets/images/icons/circle-minus-solid.svg') }}" alt="remove" height="15px"></a>
+                 x {{product.quantity}}
+              <a href="{{path('add_to_cart', { 'id' : product.product.id})}}"><img src="{{ asset('assets/images/icons/circle-plus-solid.svg') }}" alt="add" height="15px"></a>
+            </td>
+            <td>
+                {{(product.product.price / 100)|number_format(0, ',', ' ')}} €
+            </td>
+            <td>
+                {{(product.product.price * product.quantity / 100)|number_format(0, ',', ' ')}} €
+            </td>
+            <td>
+                <a href="{{path('delete_to_cart', { 'id' : product.product.id})}}">
+                    <img src="{{ asset('assets/images/icons/trash-can-solid.svg') }}" alt="remove" height="15px">
+                </a>
+            </td>
+            </tr>
+            
+        </tr>
+
+        {% set total = total + product.product.price %}
+    
+        {% endfor %}
+  </tbody>
+</table>
+
+<div class="total col mb-5 ">
+
+    <h5 class="row">Nombre de produits : {{ cart|length}}</h5>
+    <h5 class="row">Hors taxes : {{(total / 100)|number_format(0, ',', ' ')}} €</h5>
+    <h5 class="row">Tva : {{((total * 0.2)/100)|number_format(0, ',', ' ')}} €</h5>
+    <h3 class="row">Total : {{( (total + (total * 0.2))/100) |number_format(0, ',', ' ')}} €</h3>
+
+
+    <a href="#" class="btn btn-primary">Valider mon panier</a>
+
+    
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nos voitures{% endblock %}
+
+{% block body %}
+
+<!-- Wrapper pour les produits -->
+<div class="wrapper-products">
+    <h1>Nos voitures</h1>
+    <div class="row">
+        <div class="col-md-3">
+            <h2>Filtrer</h2>
+            <!-- Affiche le formulaire de filtrage des produits -->
+            {{form(form)}}
+        </div>
+        <div class="col-md-9">
+            <div class="row">
+                <!-- Affiche chaque produit dans une carte -->
+                {% for product in products %}
+                    <div class="col-md-4" >
+                        <div class="card mb-2 mt-2 product-card">
+                            <div class="card-body">
+                                <h5 class="card-title">{{product.name}}</h5>
+                                <img src="assets/images/uploads/{{ product.illustration}}" alt="{{product.name}}" class="img-fluid card-image">
+                                <span>Energie: {{product.energy}}</span> <br>
+                                <span>Carrosserie: {{product.category}}</span> <br>
+                                <span>{{(product.price /100)|number_format(0,',', ' ')}} €</span> <br>
+                                <!-- Lien vers la page de détails du produit -->
+                                <a href="{{path('app_product_show', {'slug' : product.slug})}}" class="btn btn-primary">Voir la voiture</a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
